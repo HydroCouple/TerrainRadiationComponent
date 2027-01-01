@@ -82,6 +82,10 @@ static_assert(std::string_view(HYDROCOUPLESDK_VERSION) == TERRAINRADIATION_SDK_V
 using namespace HydroCouple;
 using namespace HydroCouple::SDK;
 
+/*!
+ * \brief The component and its parts. They are in an unnamed namespace because
+ *        the library exports nothing but the entry points a host asks for.
+ */
 namespace
 {
 

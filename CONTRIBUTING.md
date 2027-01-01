@@ -22,8 +22,8 @@ HydroCouple interfaces. Code for one particular model belongs in that model.
 
 **Physics comes with its source and its check.** Cite the paper of a formula in the
 code comment beside it. Test it against a closed form, a conserved quantity,
-another program's published numbers or a measurement. State in the README what
-the numbers were checked against.
+another program's published numbers or a measurement. State in the
+[checks](docs/pages/checks.md) what the numbers were checked against.
 
 **Keep changes small.** Touch only what the change needs. Leave formatting and
 unrelated code alone.
@@ -44,7 +44,7 @@ releases. Changing one is a change of its own, with its reason in the pull reque
 
 ## Build and test
 
-See *Build* in the [README](README.md). Before you open a pull request:
+See [Building from source](docs/pages/building.md). Before you open a pull request:
 
 ```sh
 cmake --build build

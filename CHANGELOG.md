@@ -8,7 +8,8 @@ the versions [Semantic Versioning](https://semver.org).
 ## [0.5.0-beta.1] - 2027-01-01
 
 The first public version. Files for Linux and macOS, on Intel and ARM processors.
-Built with HydroCoupleSDK 2.0.0-beta.2.
+Built with HydroCoupleSDK 2.0.0-beta.2. The guide is at
+<https://www.hydrocouple.org/TerrainRadiationComponent/>.
 
 ### What it does
 

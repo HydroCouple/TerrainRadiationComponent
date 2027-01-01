@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+  <title id="t">The light and heat that reach water in a canyon</title>
+  <desc id="d">Cross section of a canyon with a river. The direct beam of the sun passes the rim or is blocked by it. Diffuse light and longwave come from the open sky. Lit rock reflects light to the water, and warm rock sends it longwave.</desc>
+  <defs>
+    <marker id="sun" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#b45f00"/></marker>
+    <marker id="sky" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#0b63a5"/></marker>
+    <marker id="heat" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#a3262a"/></marker>
+  </defs>
+  <rect width="860" height="420" rx="10" fill="#f4f9fd"/>
+  <path d="M430 352 L268 110 Q 430 62 592 110 Z" fill="#d5e8f7"/>
+  <path d="M0 110 H268 L330 300 L352 352 H508 L530 300 L592 110 H860 V420 H0 Z" fill="#cdb79d"/>
+  <path d="M592 110 L530 300 L508 352" fill="none" stroke="#e59a2f" stroke-width="6"/>
+  <path d="M352 352 H508 L500 368 H360 Z" fill="#3d8fc9"/>
+  <circle cx="96" cy="46" r="20" fill="#f0a22e"/>
+  <g fill="none" stroke="#b45f00" stroke-width="2.5">
+    <path d="M118 56 L560 200" marker-end="url(#sun)"/>
+    <path d="M112 64 L262 132" stroke-dasharray="6 5" marker-end="url(#sun)"/>
+    <path d="M548 214 L474 340" marker-end="url(#sun)"/>
+  </g>
+  <g fill="none" stroke="#0b63a5" stroke-width="2.5"><path d="M420 112 L427 340" marker-end="url(#sky)"/></g>
+  <g fill="none" stroke="#a3262a" stroke-width="2.5"><path d="M318 246 L386 340" marker-end="url(#heat)"/></g>
+  <g fill="#14212b">
+    <text x="128" y="42" font-weight="600">Direct beam</text>
+    <text x="20" y="166">The rim blocks it: <tspan font-weight="600">shade factor</tspan></text>
+    <text x="330" y="36" font-weight="600">Open sky: the sky view factor</text>
+    <text x="330" y="56">diffuse light and the sky's longwave</text>
+    <text x="606" y="186" font-weight="600">Lit rock</text>
+    <text x="606" y="206">reflects light to the water</text>
+    <text x="606" y="226">and stores heat</text>
+    <text x="132" y="236" font-weight="600">All rock in view</text>
+    <text x="132" y="256">sends longwave at its</text>
+    <text x="132" y="276">own temperature</text>
+    <text x="430" y="392" text-anchor="middle" font-weight="600">Water: one value for each element, at each time</text>
+  </g>
+</svg>

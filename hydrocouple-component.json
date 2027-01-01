@@ -7,6 +7,7 @@
   "vendor": "HydroCouple",
   "license": "MIT",
   "url": "https://github.com/HydroCouple/TerrainRadiationComponent",
+  "documentation": "https://www.hydrocouple.org/TerrainRadiationComponent/",
   "parts": [
     {
       "kind": "model-component",
