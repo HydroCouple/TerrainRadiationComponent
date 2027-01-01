@@ -41,7 +41,8 @@ needs the measured shortwave.
 ## Inputs
 
 All are optional and take one value for all targets or one per target, from
-another model component or a time series provider.
+another model component or a time series provider. Another number of values stops
+the run with a message.
 
 | Input | Unit | Meaning |
 |---|---|---|

@@ -1923,6 +1923,32 @@ TEST_F(TerrainRadiationTest, EachTargetTakesItsOwnWeather)
     EXPECT_NEAR(incident[1], 300.0, 1e-9);
 }
 
+// Weather for three targets says nothing about which of them the two are, and
+// a target without a value would have counted as 0.
+TEST_F(TerrainRadiationTest, WeatherForAnotherNumberOfTargetsIsRefused)
+{
+    for (const std::vector<double> &weather :
+         {std::vector<double>{10.0, 20.0, 30.0}, std::vector<double>{10.0, 20.0}})
+    {
+        const size_t targets = 5 - weather.size();
+        Feed air(weather);
+        auto component = configured(
+            level(),
+            writeTargets("some", targets == 2
+                                     ? "id,x,y\nA,150,200\nB,250,200\n"
+                                     : "id,x,y\nA,150,200\nB,200,200\nC,250,200\n"),
+            "2001-09-22 12:00", "2001-09-22 12:00", {});
+        connect(*component, "air_temperature", air);
+        component->prepare();
+        EXPECT_EQ(component->status(), Status::Failed);
+        ASSERT_FALSE(component->errors().empty());
+        EXPECT_EQ(component->errors().back().message,
+                  "air_temperature gets " + std::to_string(weather.size()) +
+                      " values for " + std::to_string(targets) +
+                      " targets; it takes one for all or one for each");
+    }
+}
+
 TEST_F(TerrainRadiationTest, TheRockFacesFillWhatTheSkyLeavesOfTheView)
 {
     // A valley with its east wall at 35 degrees and its west wall at 20:

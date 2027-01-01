@@ -1768,15 +1768,16 @@ class TerrainRadiationComponent
      * Moves to Updated with a message that gives the number of targets and
      * samples, the mean sky view factor, how many scan lines left the
      * terrain before `search_distance`, and where the measured shortwave
-     * comes from. Moves to Failed with the reason when the terrain cannot
-     * be used, when a sample lies off the terrain, or when the output
-     * folder or file cannot be written.
+     * comes from. Moves to Failed with the reason when a connected input
+     * gets values for another number of targets, when the terrain cannot be
+     * used, when a sample lies off the terrain, or when the output folder or
+     * file cannot be written.
      */
     void prepare() override
     {
         setStatus(ComponentStatus::Preparing);
         std::string message;
-        if (!scan(message) || !openFiles(message))
+        if (!inputsFit(message) || !scan(message) || !openFiles(message))
         {
             setStatus(ComponentStatus::Failed, message);
             return;
@@ -3032,6 +3033,30 @@ class TerrainRadiationComponent
         const double part = turn - std::floor(turn);
         return rise > horizon[k] * (1.0 - part) +
                           horizon[(k + 1) % fan] * part;
+    }
+
+    /*!
+     * \brief Checks that each connected input gets one value for all targets
+     *        or one for each.
+     * \param[out] message The input that does not, with the two numbers.
+     * \returns True when they all do.
+     */
+    [[nodiscard]] bool inputsFit(std::string &message) const
+    {
+        for (IInput *input : inputs())
+        {
+            if (!input->provider())
+                continue;
+            const auto shape = input->provider()->shape();
+            const int64_t count = shape.empty() ? 1 : shape[0];
+            if (count == 1 || count == static_cast<int64_t>(m_targets.size()))
+                continue;
+            message = input->id() + " gets " + std::to_string(count) +
+                      " values for " + std::to_string(m_targets.size()) +
+                      " targets; it takes one for all or one for each";
+            return false;
+        }
+        return true;
     }
 
     /*!
