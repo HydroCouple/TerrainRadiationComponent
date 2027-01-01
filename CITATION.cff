@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this component, please cite the version you used as below."
+type: software
+title: "TerrainRadiationComponent"
+abstract: >-
+  TerrainRadiationComponent is a HydroCouple component that works out, from a
+  terrain model, the shade, the sky view, and the shortwave and longwave
+  radiation that reach a water surface in a canyon or under cliffs. It answers
+  per element of a model's own 1D, 2D or 3D mesh.
+authors:
+  - family-names: Buahin
+    given-names: Caleb
+    orcid: "https://orcid.org/0000-0002-9859-2264"
+version: "0.5.0-beta.1"
+date-released: 2027-01-01
+license: MIT
+repository-code: "https://github.com/HydroCouple/TerrainRadiationComponent"
+keywords:
+  - "HydroCouple"
+  - "topographic shading"
+  - "sky view factor"
+  - "longwave radiation"
+  - "stream temperature"
+  - "canyon"
+  - "UGRID"
+references:
+  - type: article
+    title: "Water Temperature Controls for Regulated Canyon-Bound Rivers"
+    authors:
+      - {family-names: Mihalevich, given-names: Bryce A.}
+      - {family-names: Neilson, given-names: Bethany T.}
+      - {family-names: Buahin, given-names: Caleb A.}
+      - {family-names: Yackulic, given-names: Charles B.}
+      - {family-names: Schmidt, given-names: John C.}
+    journal: "Water Resources Research"
+    volume: 56
+    year: 2020
+    doi: "10.1029/2020WR027566"

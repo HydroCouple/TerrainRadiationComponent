@@ -1,0 +1,64 @@
+{
+  "schema": "hydrocouple.component/1",
+  "id": "org.hydrocouple.components.terrainradiation",
+  "caption": "Terrain Radiation",
+  "description": "Works out from a terrain model the shade, the sky view, and the shortwave and longwave radiation that reach the water in a canyon or under cliffs, for every element of a model's own 1D, 2D or 3D mesh.",
+  "version": "0",
+  "vendor": "HydroCouple",
+  "license": "MIT",
+  "url": "https://github.com/HydroCouple/TerrainRadiationComponent",
+  "parts": [
+    {
+      "kind": "model-component",
+      "compatibility": {
+        "hydrocoupleSdk": "2.0.0-beta.2",
+        "hydrocoupleInterface": "2.0.0-beta.1"
+      },
+      "exchange": {
+        "inputs": [
+          {
+            "quantity": "shortwave_above"
+          },
+          {
+            "quantity": "diffuse_above"
+          },
+          {
+            "quantity": "air_temperature"
+          },
+          {
+            "quantity": "relative_humidity"
+          },
+          {
+            "quantity": "wind_speed"
+          },
+          {
+            "quantity": "cloud_cover"
+          },
+          {
+            "quantity": "longwave_above"
+          }
+        ],
+        "outputs": [
+          {
+            "quantity": "sky_view_factor"
+          },
+          {
+            "quantity": "shade_factor"
+          },
+          {
+            "quantity": "shortwave_factor"
+          },
+          {
+            "quantity": "shortwave_incident"
+          },
+          {
+            "quantity": "longwave_incident"
+          },
+          {
+            "quantity": "terrain_temperature"
+          }
+        ]
+      }
+    }
+  ]
+}
