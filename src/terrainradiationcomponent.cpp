@@ -3230,8 +3230,9 @@ class TerrainRadiationComponent
             for (size_t s = target.firstSample;
                  s < target.firstSample + target.sampleCount; ++s)
                 open += lit(s, sun.azimuth - target.convergence, rise) ? 1 : 0;
-            arrived += up * static_cast<double>(open) /
-                       static_cast<double>(target.sampleCount);
+            // The share first: it is then exactly 1 where every point is lit.
+            arrived += up * (static_cast<double>(open) /
+                             static_cast<double>(target.sampleCount));
             light.sine += up;
         }
         light.direct = light.sine > 0.0 ? arrived / light.sine : 0.0;

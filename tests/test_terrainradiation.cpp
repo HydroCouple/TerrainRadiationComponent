@@ -1020,6 +1020,30 @@ TEST_F(TerrainRadiationTest, ATargetIsShadedByTheShareOfItsPointsInShadow)
     EXPECT_NEAR(value(*component, "shade_factor"), 0.6, 1e-12);
 }
 
+TEST_F(TerrainRadiationTest, TheShadeOfOpenGroundIsExactlyZeroAllDay)
+{
+    // Five points on level ground, every minute from 07:00 to 17:00. A share
+    // that rounds above one gives a shade below zero, which a model may refuse.
+    auto component = configured(
+        level(),
+        writeTargets("open", "id,x,y\nA,172,200\nA,222,200\n"),
+        "2001-09-22 07:00", "2001-09-22 17:00",
+        {{"time_step", {{"values", {60.0}}}},
+         {"sample_spacing", {{"values", {10.0}}}}});
+    component->prepare();
+    ASSERT_EQ(component->status(), Status::Updated);
+    int shaded = 0, steps = 0;
+    while (component->status() == Status::Updated && steps < 1000)
+    {
+        shaded += value(*component, "shade_factor") != 0.0 ? 1 : 0;
+        component->update();
+        ++steps;
+    }
+    EXPECT_EQ(component->status(), Status::Done);
+    EXPECT_EQ(steps, 600);
+    EXPECT_EQ(shaded, 0);
+}
+
 TEST_F(TerrainRadiationTest, AWideLineIsSampledAcrossItsWidth)
 {
     // 1,000 m of line at 100 m spacing with 3 points across a width of

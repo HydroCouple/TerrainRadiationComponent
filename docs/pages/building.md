@@ -17,6 +17,9 @@ ctest --test-dir build
 An SDK you built yourself works too, if it has GDAL and is the same release:
 give its folder as `CMAKE_PREFIX_PATH`. The build stops when the release differs.
 
+The Python host loads a component only if a compiler of its own major version made
+it. The pinned host needs Apple Clang 21 (Xcode 26.6) on macOS and GCC 14 on Linux.
+
 ## What the build makes
 
 The plug-in is written to `build/components/libterrainradiation-component.so`
