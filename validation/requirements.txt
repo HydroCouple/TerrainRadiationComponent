@@ -1,0 +1,4 @@
+# What the checks need. hydrocouple is the Python host that runs the component.
+hydrocouple==2.0.0b1
+numpy==2.6.0
+rasterio==1.5.2

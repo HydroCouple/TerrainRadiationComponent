@@ -9,6 +9,10 @@ the versions [Semantic Versioning](https://semver.org).
 
 - The page *Method* of the guide gives every formula the component uses as a numbered
   equation, with its symbols, its source and the function that computes it.
+- The folder `validation` holds the programs that make the tables of the page *Checks
+  against measurements*, with the sources and checksums of their data. The table on direct
+  and diffuse light now comes from the component itself, not from the library pvlib's
+  version of its formulas; its means are 0.4 to 2.8 W/m2 lower.
 
 ## [0.5.0-beta.1] - 2027-01-01
 
