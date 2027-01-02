@@ -5,6 +5,11 @@ the versions [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Documentation
+
+- The page *Method* of the guide gives every formula the component uses as a numbered
+  equation, with its symbols, its source and the function that computes it.
+
 ## [0.5.0-beta.1] - 2027-01-01
 
 The first public version. Files for Linux and macOS, on Intel and ARM processors.
